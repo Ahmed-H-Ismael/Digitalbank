@@ -1,0 +1,124 @@
+/* ==========================================================
+   Breakpoints (mobile-first, so only min-width is used)
+     base      : < 768px   (phones)
+     768px up  : tablets
+     1024px up : desktop
+   ========================================================== */
+
+/* ---------- Tablet ---------- */
+@media (min-width: 768px) {
+  /* navbar: show the full menu and the CTA, hide the hamburger */
+  .menu_toggle {
+    display: none;
+  }
+  .nav_cta {
+    display: inline-block;
+  }
+  .nav_menu,
+  .menu_toggle[aria-expanded="true"] ~ .nav_menu {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    gap: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    text-align: left;
+  }
+  .nav_menu a {
+    margin: 0 15px;
+    padding: 0.5rem 0;
+    border-bottom: 4px solid transparent;
+    color: var(--neutral-gray-600);
+  }
+  .nav_menu a:hover,
+  .nav_menu a:focus-visible {
+    color: black;
+    border-bottom-color: var(--primary-green-500);
+  }
+  body.menu-open::after {
+    display: none;
+  }
+
+  /* hero (still stacked on tablet, just roomier) */
+  .hero::before {
+    height: 34rem;
+  }
+  .hero_img {
+    width: min(100%, 30rem);
+  }
+
+  /* grids */
+  .features,
+  .articles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* footer */
+  .footer_content {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+  }
+  .footer_brand,
+  .footer_cta {
+    align-items: flex-start;
+  }
+  .footer_nav ul {
+    grid-template-columns: repeat(2, auto);
+    gap: 1rem 3rem;
+  }
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 1024px) {
+  /* hero: two columns, mockup bleeds off the top/right edge */
+  .hero::before {
+    top: -35%;
+    right: -21%;
+    left: auto;
+    width: min(1000px, 75vw);
+    height: auto;
+    aspect-ratio: 1000 / 720;
+    background: url("../images/bg-intro-desktop.svg") top right / cover no-repeat;
+  }
+  .hero_content {
+    flex-direction: row;
+    min-height: var(--hero-height);
+    padding-bottom: 0;
+    text-align: left;
+  }
+  .hero_details h1,
+  .hero_details p {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .hero_details h1 {
+    margin-bottom: 1rem;
+  }
+  .hero_details p {
+    margin-bottom: 2rem;
+  }
+  .hero_img {
+    order: 0;
+    position: absolute;
+    top: -25%;
+    right: -7%;
+    width: min(52%, 50rem);
+    margin-top: 0;
+  }
+
+  /* grids */
+  .features,
+  .articles {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .feature {
+    text-align: left;
+  }
+  .feature img {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}

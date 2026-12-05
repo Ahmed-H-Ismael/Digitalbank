@@ -1,0 +1,361 @@
+/* ==========================================================
+   Base styles (mobile-first). Tablet and desktop overrides
+   live in mediaQuery.css (min-width: 768px / 1024px).
+   ========================================================== */
+
+:root {
+  --primary-blue-950: hsl(233, 26%, 24%);
+  --primary-green-500: hsl(136, 64%, 51%);
+  --primary-green-200: hsl(136, 66%, 65%);
+  --primary-green-100: hsl(136, 79%, 76%);
+  --primary-cyan-400: hsl(192, 69%, 51%);
+  --neutral-gray-600: hsl(233, 8%, 62%);
+  --neutral-gray-100: hsl(220, 16%, 96%);
+  --neutral-gray-50: hsl(0, 0%, 98%);
+  --neutral-white: hsl(0, 100%, 100%);
+  --section-bg: #ffebcd63;
+  --font-size: 18px;
+  --container: 69rem;
+  --hero-height: clamp(40rem, 90svh, 56rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: "Public Sans", sans-serif;
+  font-size: var(--font-size);
+}
+
+ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figure {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary-cyan-400);
+  outline-offset: 3px;
+}
+
+.skip_link {
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--neutral-white);
+  color: var(--primary-blue-950);
+  transform: translateY(-120%);
+}
+.skip_link:focus {
+  transform: translateY(0);
+}
+
+.container {
+  width: min(100% - 2rem, var(--container));
+  margin-inline: auto;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  min-width: 160px;
+  padding: 12px;
+  border: 0;
+  border-radius: 100px;
+  color: var(--neutral-white);
+  cursor: pointer;
+  background-image: linear-gradient(
+    to right,
+    var(--primary-green-500),
+    var(--primary-green-200)
+  );
+}
+.btn:hover {
+  background-image: linear-gradient(
+    to right,
+    var(--primary-green-200),
+    var(--primary-green-100)
+  );
+}
+
+/* ---------- navbar ---------- */
+.nav {
+  position: relative;
+  z-index: 20;
+  min-height: 5rem;
+  display: flex;
+  align-items: center;
+}
+.nav_content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  display: block;
+  line-height: 0;
+}
+.logo img {
+  width: 154px;
+  height: auto;
+}
+
+.menu_toggle {
+  display: flex;
+  padding: 0.5rem;
+  margin-right: -0.5rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.menu_toggle .icon_close {
+  display: none;
+}
+.menu_toggle[aria-expanded="true"] .icon_hamburger {
+  display: none;
+}
+.menu_toggle[aria-expanded="true"] .icon_close {
+  display: block;
+}
+
+.nav_cta {
+  display: none;
+}
+
+/* mobile menu: hidden until the toggle is opened */
+.nav_menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 1rem;
+  right: 1rem;
+  padding: 1.75rem 1rem;
+  border-radius: 0.3rem;
+  background: var(--neutral-white);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.15);
+  text-align: center;
+}
+.menu_toggle[aria-expanded="true"] ~ .nav_menu {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.nav_menu a {
+  display: block;
+  color: var(--primary-blue-950);
+}
+
+/* dimmed overlay behind the open mobile menu */
+body.menu-open::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: linear-gradient(rgb(0 0 0 / 0) 0, rgb(45 49 77 / 0.55) 30%);
+}
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: 26.4rem;
+  background: url("../images/bg-intro-mobile.svg") center top / cover no-repeat;
+}
+.hero_content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 3rem;
+  text-align: center;
+}
+.hero_img {
+  order: -1;
+  position: relative;
+  z-index: 1;
+  width: min(100%, 22rem);
+  margin-top: -1.5rem;
+}
+.hero_details {
+  position: relative;
+  z-index: 1;
+}
+.hero_details h1 {
+  max-width: 430px;
+  margin: 0 auto 1rem;
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+  font-weight: 300;
+  color: var(--primary-blue-950);
+}
+.hero_details p {
+  max-width: 350px;
+  margin: 0 auto 2rem;
+  color: var(--neutral-gray-600);
+  line-height: 1.6;
+}
+
+/* ---------- sections ---------- */
+.section {
+  padding: 2.5rem 0;
+  background-color: var(--section-bg);
+}
+.section h2 {
+  margin-bottom: 1rem;
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--primary-blue-950);
+}
+.section_intro p {
+  max-width: 500px;
+  margin-bottom: 2rem;
+  color: var(--neutral-gray-600);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* features */
+.features {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-bottom: 1rem;
+}
+.feature {
+  text-align: center;
+}
+.feature img {
+  margin: 1rem auto;
+}
+.feature h3 {
+  margin: 1rem 0;
+  font-weight: 300;
+  color: var(--primary-blue-950);
+}
+.feature p {
+  color: var(--neutral-gray-600);
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* articles */
+.articles {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+.articles figure img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.articles h3 {
+  margin: 1rem 0;
+  font-weight: 300;
+  color: var(--primary-blue-950);
+}
+.articles h3 a {
+  color: inherit;
+}
+.articles h3 a:hover {
+  color: var(--primary-green-500);
+}
+.articles p {
+  color: var(--neutral-gray-600);
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.articles .author {
+  margin-top: 0.75rem;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  background-color: var(--primary-blue-950);
+}
+.footer_content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 2.5rem 0;
+  text-align: center;
+}
+.footer_brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+.social {
+  display: flex;
+  gap: 1.25rem;
+}
+.social a {
+  display: block;
+  line-height: 0;
+}
+.footer_nav ul {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem 2rem;
+}
+.footer_nav a {
+  color: var(--neutral-gray-50);
+}
+.footer_nav a:hover {
+  color: var(--primary-green-200);
+}
+.footer_cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+.footer_cta p {
+  color: var(--neutral-gray-50);
+}
